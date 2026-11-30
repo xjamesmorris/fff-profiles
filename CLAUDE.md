@@ -17,9 +17,10 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - Previous: **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6
   profile (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0**
   (2026-07-23) — first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.2.0 (2026-10-19, through `b9b39fa`): `install` removed from
+- Unreleased on `main` since v1.2.0 (through `d27bd39`): `install` removed from
   `sync.py` (nothing writes into PrusaSlicer); both PETG-CF profiles withdrawn for
-  recalibration. Validator is clean (0 errors, 0 warnings).
+  recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30). Validator is
+  clean (0 errors, 0 warnings).
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
   matching GitHub release (`gh release create`) whose notes follow the v1.0.0 layout.
 
@@ -172,7 +173,12 @@ Whoever edits, technical values come from the author only. Claude runs `status`/
   3DXTech: 3DXLABS EMI-ABS, ezPC-CF 0.6, HIPS HF0.4, PEKK-A+CF
   HT0.6 (hand-supplied, experimental/uncalibrated); Zyltech: ASA-GF HF0.4, ASA-CF HF0.6;
   Phaetus: aeForce PET-GF HT0.6 (needs the `PET` printer-side filament); PushPlastic:
-  PC-PBT-CF 0.6. Selection rule used: user presets with notes and shrinkage values that
+  PC-PBT-CF 0.6; Creamelt: COC HF0.4 (added 2026-11-30 via `sync.py add`; its notes call
+  it an initial calibration, PA known for 0.4 HF only, flow ratio undetermined; printer-side
+  type PETG). Its `filament_vendor` was changed to `Creamelt` in the repo only, at the
+  author's direction. The live PrusaSlicer preset still says `Prusa Polymers`, so `status`
+  shows that key and `pull` would revert it until the author updates PrusaSlicer.
+  Selection rule used: user presets with notes and shrinkage values that
   differ from the Prusa parent (shrinkage = author finished dimensional calibration).
   Remaining candidates from that shortlist include the 3D-Fuel PCTG family. The two other
   EMI-ABS variants were intentionally held back per the author, and so was the paired print
