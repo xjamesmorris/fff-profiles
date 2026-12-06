@@ -46,7 +46,7 @@ Experimental, uncalibrated profile. Based on Prusa's Fiberon PPS-CF @COREONE HT0
 
 In PrusaSlicer, use **File → Import → Import Config Bundle** and select
 `CARBONX_PEKK-A+CF_HT0.6__PrusaCOREOne_Prusaslicer.ini`. It appears as
-**3DXTech PEKK-A+CF @COREONE HT0.6 experimental** under filaments.
+**3DXTech CarbonX PEKK-A+CF @COREONE HT0.6 experimental** under filaments.
 
 ### 2. Add a PEKK-A custom filament on the printer
 

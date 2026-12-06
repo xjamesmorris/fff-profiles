@@ -1,7 +1,7 @@
 # 3DXTech CarbonX PEKK-A+CF — Core One HT0.6
 
 Profile: [`CARBONX_PEKK-A+CF_HT0.6__PrusaCOREOne_Prusaslicer.ini`](CARBONX_PEKK-A+CF_HT0.6__PrusaCOREOne_Prusaslicer.ini)
-(appears in PrusaSlicer as **3DXTech PEKK-A+CF @COREONE HT0.6 experimental**).
+(appears in PrusaSlicer as **3DXTech CarbonX PEKK-A+CF @COREONE HT0.6 experimental**).
 Experimental, uncalibrated.
 
 ## Printer setup required
