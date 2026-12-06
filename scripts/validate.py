@@ -37,6 +37,8 @@ Findings are `error` (blocks the commit) or `warning` (printed, doesn't block;
     vendor        filament_vendor matches the vendor directory (ignoring case, spaces and
                   punctuation, so `Push Plastic` matches PushPlastic/)
   *.md
+    table         README.md's generated profile table (scripts/profile_table.py) matches
+                  profiles/ (only checked when README.md exists)
     links         relative links and #anchors resolve
     paths         backticked repo paths (`profiles/...`, `docs/...`) exist
     fences        code fences are closed
@@ -441,6 +443,24 @@ def check_printer_side_setup(root: Path, files, profiles: list[Profile], report:
                                    "the printer (see docs/CoreOne_custom_filament.md)")
 
 
+def check_profile_table(root: Path, files: list[Path], report: Report) -> None:
+    """README.md's at-a-glance table must match profiles/ (regenerate with make table)."""
+    if Path("README.md") not in files:
+        return
+    import profile_table  # here, not at the top: profile_table imports this module
+    try:
+        text = (root / "README.md").read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return  # reported by check_markdown
+    new = profile_table.splice(text, profile_table.build_table(root, files))
+    if new is None:
+        report.error("README.md", "table", "no profile-table markers "
+                     "(<!-- profile-table:start ... --> / <!-- profile-table:end -->)")
+    elif new != text:
+        report.error("README.md", "table", "profile table is out of date with profiles/; "
+                     "run `make table`")
+
+
 def check_hygiene(root: Path, report: Report) -> None:
     if (root / ".git").exists():
         out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"],
@@ -513,6 +533,7 @@ def validate(root: Path, system_bundle: tuple[str, str] | None = None) -> Report
                 profiles.append(p)
     check_markdown(root, files, report)
     check_printer_side_setup(root, files, profiles, report)
+    check_profile_table(root, files, report)
     check_hygiene(root, report)
     check_manifest_example(root, report)
     if system_bundle:

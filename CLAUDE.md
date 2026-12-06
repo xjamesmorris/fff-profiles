@@ -39,7 +39,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 
 ## Repository layout
 
-- `README.md` — usage (import, adapting to other printers), LLM-usage note, contributing, license.
+- `README.md` — at-a-glance profile table (generated; see below), usage (import, adapting
+  to other printers), LLM-usage note, contributing, license.
 - `profiles/<Vendor>/{filament,process}/` — published `.ini` bundles (the distributables
   and the source of truth). Filename convention:
   `<Base>__<Printer>_<Slicer>.ini` (no spaces; printer+slicer encoded in the name),
@@ -59,6 +60,15 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - `scripts/extract.py` — GPLv3 tool that extracts presets from an exported PrusaSlicer
   config bundle into per-profile files (`--list`, single `--filament`, batch `--manifest`).
   The way new profiles get into the repo now; see "How publishing works".
+- `scripts/profile_table.py` — GPLv3 tool that rewrites the README's "Profiles" table
+  (between `<!-- profile-table:start … -->` / `<!-- profile-table:end -->`) from
+  `profiles/`: one row per profile (the leaf preset, not bundled parents) with vendor
+  (`filament_vendor`), preset name, nozzle (parsed from the filename's `_HF0.4`/`_HT0.6`/
+  `_0.6` suffix), `filament_type` (marked † with a setup-doc footnote if not a Core One
+  built-in) and links to the `.ini` and its readme. `make table` runs it; `--check` exits
+  1 if stale. The validator's `table` check (README.md only) errors when the table is
+  stale or the markers are missing, so the hook forces regeneration after adding,
+  removing or renaming a profile (author's request, 2026-12-06: keep it maintained).
 - `scripts/validate.py` — GPLv3 pre-commit validator (report-only): profile layout/syntax/
   required keys/inherits cycles/condition syntax, non-built-in `filament_type` covered by
   docs, filament_vendor vs directory, Markdown links/anchors/backticked paths/fences/orphan
@@ -70,11 +80,11 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - `.githooks/pre-commit` — exports the index to a temp dir and runs `validate.py` + the
   offline tests on exactly what's staged. Enabled per clone with `make hooks`
   (`core.hooksPath`); errors block, warnings don't.
-- `tests/` — `test_extract.py`, `test_validate.py` (stdlib `unittest`) +
+- `tests/` — `test_extract.py`, `test_validate.py`, `test_profile_table.py` (stdlib `unittest`) +
   `fixtures/sample_bundle.ini`. Validator tests build throwaway repo snapshots in temp dirs.
 - `manifest.example.json` — template for `extract.py`'s batch mode.
 - `Makefile` — `test`, `test-net`, `validate`, `validate-net`, `check` (validate + test),
-  `hooks`, `list`, and a disabled `publish` (prints a message, exits 1).
+  `hooks`, `table`, `list`, and a disabled `publish` (prints a message, exits 1).
 - `LICENSE` (CC BY-SA 4.0), `LICENSE-CODE` (GPLv3).
 
 ## How publishing works
@@ -206,7 +216,8 @@ asked and never changes values itself.
   The preset used to be misnamed `3DXTech 3DXSTAT PETG-CF RF100 0.4 OBX500 HF`, and that old
   preset, the newer `… EMI-PETG RF100 …` copy without the PA fix, and the two withdrawn
   PETG-CF presets, whose start G-code mentions EMI-PETG, are all still in PrusaSlicer);
-  Zyltech: ASA-GF HF0.4, ASA-CF HF0.6; Phaetus: aeForce PET-GF HT0.6 (needs the `PET`
+  Zyltech: ASA-GF HF0.4 (preset renamed 2026-12-06 from `Zyltech ASA-GF 0.4 OBX500 HF` to
+  `Zyltech ASA-GF @COREONE HF0.4 OBX500`; the live preset keeps the old name), ASA-CF HF0.6; Phaetus: aeForce PET-GF HT0.6 (needs the `PET`
   printer-side filament); PushPlastic:
   PC-PBT-CF 0.6; Creamelt: COC HF0.4 (added 2026-11-30 via the sync tool; its notes call
   it an initial calibration, PA known for 0.4 HF only, flow ratio undetermined; printer-side

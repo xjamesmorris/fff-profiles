@@ -224,7 +224,8 @@ class TestMarkdown(RepoCase):
     def test_external_and_repo_escaping_links_ignored(self):
         self.write("README.md", "[gh](https://github.com/) [issues](../../issues) "
                                 "[mail](mailto:a@b.c)\n")
-        self.assertEqual(self.findings("error"), [])
+        # This README has no profile-table markers; only link findings matter here.
+        self.assertEqual([f for f in self.findings("error") if f.check != "table"], [])
 
     def test_stale_backticked_path(self):
         self.write("README.md", "See `profiles/Acme/filament/Old_Name__PrusaCOREOne_Prusaslicer.ini`"

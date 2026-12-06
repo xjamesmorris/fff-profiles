@@ -3,7 +3,7 @@ PYTHON ?= python3
 BUNDLE ?= ../PrusaSlicer_config_bundle.ini
 MANIFEST ?= manifest.json
 
-.PHONY: help test test-net validate validate-net check hooks list publish
+.PHONY: help test test-net validate validate-net check hooks table list publish
 
 help:
 	@echo "Targets:"
@@ -13,6 +13,7 @@ help:
 	@echo "  make validate-net - also verify parent presets against Prusa's system bundle"
 	@echo "  make check     - validate + test (what the pre-commit hook runs)"
 	@echo "  make hooks     - enable the pre-commit hook in this clone"
+	@echo "  make table     - regenerate the profile table in README.md"
 	@echo "  make list      - list presets in an exported config bundle (BUNDLE=...)"
 	@echo "  (disabled) make publish - would overwrite repo profiles"
 
@@ -33,6 +34,9 @@ check: validate test
 hooks:
 	git config core.hooksPath .githooks
 	@echo "pre-commit hook enabled (.githooks/pre-commit)"
+
+table:
+	$(PYTHON) scripts/profile_table.py
 
 list:
 	$(PYTHON) scripts/extract.py --source "$(BUNDLE)" --list

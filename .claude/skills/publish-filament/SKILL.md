@@ -39,7 +39,9 @@ Import Config Bundle).
 5. If its `filament_type` isn't a Core One built-in, it needs a worked example in
    `docs/CoreOne_custom_filament.md` and a `README__<profile>.md` beside the `.ini`, with
    printer-side values from the author (the validator flags this).
-6. `make validate-net` (confirms system parents exist) and `make check`.
+6. `make table` to regenerate the profile table at the top of the README (the validator
+   fails while it's stale; this applies to removals and renames too).
+7. `make validate-net` (confirms system parents exist) and `make check`.
 
 ## Don'ts
 
