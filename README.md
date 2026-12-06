@@ -133,10 +133,11 @@ python3 scripts/extract.py --source BUNDLE.ini --filament "Exact Preset Name" \
 ```
 
 This writes `profiles/<Vendor>/filament/<FILE_BASE>__PrusaCOREOne_Prusaslicer.ini`, plus any
-of the preset's parents that are user presets in the bundle. It overwrites a file of that
-name if there is one, so check `git diff` afterwards. The batch route (`make publish`, with
-`manifest.json`) is disabled, because it regenerates every listed file and would overwrite
-edits made in the repo.
+of the preset's parents that are user presets in the bundle. It never overwrites: if the
+file already exists it stops with an error and writes nothing, so to replace a profile,
+delete the old file first (`git rm`) and review `git diff` afterwards. The batch route
+(`make publish`, with `manifest.json`) is disabled: it regenerated every listed file at
+once, which overwrote edits made in the repo.
 
 ### Validation
 

@@ -29,6 +29,9 @@ Why a script instead of PrusaSlicer's "Export Config Bundle" checkboxes:
   * It is reproducible and reviewable: the same source + manifest always yields
     the same output files.
 
+It never overwrites: if a target file already exists it exits with an error and
+writes nothing (in batch mode, nothing at all). Delete the old file to replace it.
+
 Scope: this tool only *selects and copies* presets verbatim. It never edits,
 tunes, or flattens any technical values — that stays with the human author.
 
@@ -228,9 +231,28 @@ def render(sections: list[Section]) -> str:
     return "\n".join(out).rstrip("\n") + "\n"
 
 
+def refuse_existing(paths: list[Path]) -> None:
+    """Exit without writing anything if any target exists or is targeted twice."""
+    problems = [f"{p} already exists" for p in paths if p.exists()]
+    seen: set[Path] = set()
+    for p in paths:
+        if p in seen:
+            problems.append(f"{p} is targeted more than once")
+        seen.add(p)
+    if problems:
+        sys.exit("error: refusing to overwrite; nothing written:\n  "
+                 + "\n  ".join(problems)
+                 + "\nTo replace a profile, delete the old file first (e.g. git rm).")
+
+
 def write_output(emitted: list[Section], warnings: list[str], path: Path) -> Path:
+    """Write a new profile file; never overwrites (exclusive create)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render(emitted), encoding="utf-8")
+    try:
+        with path.open("x", encoding="utf-8") as f:
+            f.write(render(emitted))
+    except FileExistsError:
+        sys.exit(f"error: refusing to overwrite {path}; nothing written to it.")
     kinds = ", ".join(
         f"{sum(1 for s in emitted if s.kind == k)} {k}"
         for k in ("filament", "print", "printer")
@@ -257,29 +279,31 @@ def cmd_list(sections: list[Section]) -> None:
 
 
 def publish(sections, manifest, out_root=None) -> list[Path]:
-    """Run a manifest: write every filament and process entry to its computed path."""
+    """Run a manifest: write every filament and process entry to its computed path.
+
+    Refuses (writing nothing) if any target file already exists.
+    """
     root = out_root or manifest.get("out_root", DEFAULT_OUT_ROOT)
     pl = manifest.get("printer_label", DEFAULT_PRINTER_LABEL)
     sl = manifest.get("slicer_label", DEFAULT_SLICER_LABEL)
-    written: list[Path] = []
+    planned: list[tuple[list[Section], list[str], Path]] = []
 
     for e in manifest.get("filaments", []):
         emitted, warnings = build_output(sections, e["name"], e.get("print"), e.get("printer"))
         base = e.get("base") or derive_base(e["name"], e.get("vendor", ""))
         fn = build_filename(base, e.get("printer_label", pl), e.get("slicer_label", sl))
-        written.append(write_output(emitted, warnings,
-                                    output_path(root, e["vendor"], "filament", fn)))
+        planned.append((emitted, warnings, output_path(root, e["vendor"], "filament", fn)))
 
     for e in manifest.get("processes", []):
         emitted, warnings = build_process_output(sections, e["name"], e.get("printer"))
         base = e.get("base") or derive_base(e["name"], e.get("vendor", ""))
         fn = build_filename(base, e.get("printer_label", pl), e.get("slicer_label", sl))
-        written.append(write_output(emitted, warnings,
-                                    output_path(root, e["vendor"], "process", fn)))
+        planned.append((emitted, warnings, output_path(root, e["vendor"], "process", fn)))
 
-    if not written:
+    if not planned:
         sys.exit("manifest has no 'filaments' or 'processes' entries")
-    return written
+    refuse_existing([path for _, _, path in planned])
+    return [write_output(emitted, warnings, path) for emitted, warnings, path in planned]
 
 
 def main(argv: list[str]) -> int:
@@ -316,7 +340,9 @@ def main(argv: list[str]) -> int:
         emitted, warnings = build_output(sections, args.filament, args.print_preset, args.printer)
         base = args.base or derive_base(args.filament, args.vendor)
         fn = build_filename(base, args.printer_label, args.slicer_label)
-        write_output(emitted, warnings, output_path(args.out_root, args.vendor, "filament", fn))
+        path = output_path(args.out_root, args.vendor, "filament", fn)
+        refuse_existing([path])
+        write_output(emitted, warnings, path)
         return 0
 
     if manifest:

@@ -38,8 +38,9 @@ list:
 	$(PYTHON) scripts/extract.py --source "$(BUNDLE)" --list
 
 # Disabled 2026-12-05 at the author's request: it regenerates profiles/ from a master
-# bundle and would overwrite repo edits or restore removed profiles. The repo is the
-# source of truth; extract single profiles with scripts/extract.py --filament instead.
+# bundle, overwriting repo edits and restoring removed profiles. extract.py now refuses to
+# overwrite, but the target stays disabled: the repo is the source of truth; extract single
+# profiles with scripts/extract.py --filament instead.
 publish:
-	@echo "make publish is disabled: it would overwrite repo profiles. Use scripts/extract.py --filament for single profiles." >&2
+	@echo "make publish is disabled (the repo is the source of truth). Use scripts/extract.py --filament for single profiles." >&2
 	@exit 1

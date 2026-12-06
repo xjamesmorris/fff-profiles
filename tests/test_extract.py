@@ -197,6 +197,71 @@ class TestPublish(unittest.TestCase):
             self.assertEqual(out.name, "Standalone_ABS__PrusaCOREOne_Prusaslicer.ini")
 
 
+class TestNoOverwrite(unittest.TestCase):
+    """extract.py must never overwrite an existing profile file."""
+
+    def setUp(self):
+        import tempfile
+        self.sections = extract.parse_bundle(FIXTURE.read_text(encoding="utf-8"))
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _existing(self, vendor, base, category="filament"):
+        path = self.root / vendor / category / f"{base}__PrusaCOREOne_Prusaslicer.ini"
+        path.parent.mkdir(parents=True)
+        path.write_text("ORIGINAL\n", encoding="utf-8")
+        return path
+
+    def test_single_mode_refuses_existing_file(self):
+        path = self._existing("TestCo", "Tuned_PLA")
+        with self.assertRaises(SystemExit) as cm:
+            extract.main(["--source", str(FIXTURE), "--filament", "Tuned PLA",
+                          "--vendor", "TestCo", "--base", "Tuned_PLA",
+                          "--out-root", str(self.root)])
+        self.assertIn("refusing to overwrite", str(cm.exception.code))
+        self.assertEqual(path.read_text(encoding="utf-8"), "ORIGINAL\n")
+
+    def test_single_mode_writes_new_file(self):
+        rc = extract.main(["--source", str(FIXTURE), "--filament", "Tuned PLA",
+                           "--vendor", "TestCo", "--base", "Tuned_PLA",
+                           "--out-root", str(self.root)])
+        self.assertEqual(rc, 0)
+        self.assertTrue((self.root / "TestCo" / "filament" /
+                         "Tuned_PLA__PrusaCOREOne_Prusaslicer.ini").exists())
+
+    def test_batch_refuses_and_writes_nothing(self):
+        path = self._existing("Acme", "Standalone_ABS")
+        manifest = {"filaments": [
+            {"name": "Tuned PLA", "vendor": "TestCo", "base": "Tuned_PLA"},
+            {"name": "Standalone ABS", "vendor": "Acme", "base": "Standalone_ABS"},
+        ]}
+        with self.assertRaises(SystemExit) as cm:
+            extract.publish(self.sections, manifest, out_root=str(self.root))
+        self.assertIn(str(path), str(cm.exception.code))
+        self.assertEqual(path.read_text(encoding="utf-8"), "ORIGINAL\n")
+        self.assertFalse((self.root / "TestCo").exists())  # earlier entry not written
+
+    def test_batch_refuses_duplicate_targets(self):
+        manifest = {"filaments": [
+            {"name": "Tuned PLA", "vendor": "TestCo", "base": "Same"},
+            {"name": "Standalone ABS", "vendor": "TestCo", "base": "Same"},
+        ]}
+        with self.assertRaises(SystemExit) as cm:
+            extract.publish(self.sections, manifest, out_root=str(self.root))
+        self.assertIn("more than once", str(cm.exception.code))
+        self.assertFalse((self.root / "TestCo").exists())
+
+    def test_write_output_is_exclusive(self):
+        path = self._existing("TestCo", "Tuned_PLA")
+        emitted, warnings = extract.build_output(self.sections, "Tuned PLA")
+        with self.assertRaises(SystemExit):
+            extract.write_output(emitted, warnings, path)
+        self.assertEqual(path.read_text(encoding="utf-8"), "ORIGINAL\n")
+
+
 @unittest.skipUnless(os.environ.get("FFF_NET_TESTS"), "network smoke test; set FFF_NET_TESTS=1 to run")
 class TestPristinePrusaBundle(unittest.TestCase):
     """Smoke test against Prusa's pristine vendor bundle (PrusaSlicer-settings-prusa-fff)."""

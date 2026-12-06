@@ -100,8 +100,10 @@ instance** from their everyday one, focused on **PrusaSlicer 3**. Until then:
    `python3 scripts/extract.py --source BUNDLE --filament "Exact Name" --vendor V --base B`
    writes `profiles/<V>/filament/<B>__PrusaCOREOne_Prusaslicer.ini`, including user-preset
    parents found in the bundle and noting assumed system parents (verify with
-   `make validate-net`). **It overwrites an existing file without asking** (the removed
-   sync tool's `add` refused to); check `git status` first and review `git diff`.
+   `make validate-net`). **It refuses to overwrite** (author, 2026-12-06): if any target
+   exists it exits 1 and writes nothing (batch mode checks every target, including
+   duplicates, before writing; writes use exclusive create). To replace a profile, remove
+   the old file first, then review `git diff`.
 3. **`make publish` disabled (author, 2026-12-05):** batch mode from a master bundle at
    `../PrusaSlicer_config_bundle.ini` (local-only; `.gitignore` blocks
    `*config_bundle*.ini` and `manifest.json`) + `manifest.json` regenerated every listed

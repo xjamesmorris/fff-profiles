@@ -30,8 +30,10 @@ Import Config Bundle).
 3. Extract it:
    `python3 scripts/extract.py --source BUNDLE --filament "Exact Name" --vendor V --base B`.
    It includes user-preset parents found in the bundle and prints a `note:` for each
-   parent it assumes is a PrusaSlicer system preset. **It overwrites an existing file of
-   the same name without asking**, so check `git status` first and review `git diff` after.
+   parent it assumes is a PrusaSlicer system preset. **It refuses to overwrite**: if the
+   target exists it exits with an error and writes nothing. To replace a profile, `git rm`
+   the old file first (only when the author asked for the replacement), then extract and
+   show the author `git diff`.
 4. Check the preset's `filament_vendor` matches the vendor directory (the validator warns
    otherwise). Changing it is a metadata edit the author must direct.
 5. If its `filament_type` isn't a Core One built-in, it needs a worked example in
