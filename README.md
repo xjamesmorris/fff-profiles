@@ -80,7 +80,7 @@ the TODOs in `CLAUDE.md`.
 
 Large language models were used in this project only for administrative work:
 documentation (this README), repository organization, and the **tooling** that
-packages, syncs and validates the profiles — the extraction, sync and validation scripts
+packages and validates the profiles — the extraction and validation scripts
 under `scripts/`, their test suites, and the pre-commit hook. That tooling only *selects,
 copies and checks* presets; it does not author, tune, or alter any of the profiles'
 technical values.
@@ -94,15 +94,13 @@ were developed, tuned, and validated by the human author.
 | --- | --- |
 | `profiles/<Vendor>/{filament,process}/` | Published, ready-to-import profiles (generated). |
 | `docs/` | Setup guides (e.g. adding a custom filament on the Core One). |
-| `scripts/sync.py` | Syncs the repo's profiles with PrusaSlicer's user presets (both directions). |
-| `scripts/extract.py` | Legacy: splits a master config bundle into per-profile files. |
+| `scripts/extract.py` | Extracts profiles from an exported PrusaSlicer config bundle. |
 | `scripts/validate.py`, `.githooks/` | Pre-commit validation of profiles, docs and repo hygiene. |
 | `tests/` | Test suite for the tooling, plus a fixture bundle. |
-| `manifest.example.json` | Legacy template for `extract.py`. |
+| `manifest.example.json` | Template for `extract.py`'s batch mode. |
 | `LICENSE`, `LICENSE-CODE` | CC BY-SA 4.0 (profiles/docs) and GPLv3 (code). |
 
-The files under `profiles/` are the source of truth: the author edits them here, or in
-PrusaSlicer and then pulls the change back (see below).
+The files under `profiles/` are the source of truth (see "Editing profiles" below).
 
 ## Development
 
@@ -110,8 +108,6 @@ The tooling is plain Python 3 (standard library only — no dependencies).
 
 ```sh
 make hooks         # once per clone: enable the pre-commit hook
-make status        # which repo profiles differ from your PrusaSlicer presets
-make pull          # copy edits made in PrusaSlicer back into the repo profiles
 make check         # validate + offline tests (what the pre-commit hook runs)
 make validate      # check profiles, docs and repo hygiene
 make validate-net  # also verify parent presets against Prusa's published system bundle
@@ -119,29 +115,28 @@ make test          # run the offline test suite
 make test-net      # also validate against a pristine bundle pulled from Prusa's GitHub
 ```
 
-See `scripts/sync.py --help` and `scripts/validate.py --help` for direct usage.
+See `scripts/extract.py --help` and `scripts/validate.py --help` for direct usage.
 
 ### Editing profiles
 
-The repository is the source of truth for its profiles. A profile file and PrusaSlicer's
-own preset file hold the same `key = value` lines, so you can edit in either place.
-`scripts/sync.py` compares the two and copies from PrusaSlicer into the repo. It never
-writes to PrusaSlicer, so your working presets there are never changed.
+The repository is the source of truth for its profiles. Edit a profile here, then load it
+into PrusaSlicer with **File → Import → Import Config Bundle…** when you're ready. Nothing
+in this repo writes into PrusaSlicer's configuration directory.
 
-- **Edit in the repo**, then load the profile into PrusaSlicer yourself with
-  **File → Import → Import Config Bundle…** when you're ready.
-- **Edit in PrusaSlicer** (save the preset), then `make pull` and review `git diff`.
-- `make status` shows which presets differ and which side is newer.
-- To bring a new PrusaSlicer preset into the repo:
-  `python3 scripts/sync.py add "Exact Preset Name" --vendor Vendor --base FILE_BASE`.
-  It writes `profiles/<Vendor>/filament/<FILE_BASE>__PrusaCOREOne_Prusaslicer.ini`, plus any
-  of the preset's user-preset parents.
+To bring a new preset in from PrusaSlicer, export a config bundle (**File → Export →
+Export Config Bundle…**) and extract the preset from it:
 
-PrusaSlicer's configuration directory is found automatically on macOS, Linux and Windows;
-set `PRUSASLICER_CONFIG_DIR` or pass `--config-dir` to override it. The older
-master-bundle route (`make publish` with `manifest.json`, via `scripts/extract.py`) is
-disabled, because it regenerates files from PrusaSlicer and would overwrite edits made in
-the repo.
+```sh
+python3 scripts/extract.py --source BUNDLE.ini --list
+python3 scripts/extract.py --source BUNDLE.ini --filament "Exact Preset Name" \
+    --vendor Vendor --base FILE_BASE
+```
+
+This writes `profiles/<Vendor>/filament/<FILE_BASE>__PrusaCOREOne_Prusaslicer.ini`, plus any
+of the preset's parents that are user presets in the bundle. It overwrites a file of that
+name if there is one, so check `git diff` afterwards. The batch route (`make publish`, with
+`manifest.json`) is disabled, because it regenerates every listed file and would overwrite
+edits made in the repo.
 
 ### Validation
 
