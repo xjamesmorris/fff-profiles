@@ -17,14 +17,14 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - Previous: **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6
   profile (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0**
   (2026-07-23) — first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.2.0 (through `cea18de`): `install` removed from
+- Unreleased on `main` since v1.2.0 (through `bb42358`): `install` removed from
   `sync.py` (nothing writes into PrusaSlicer); both PETG-CF profiles withdrawn for
   recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30), plus a Benchy
   photo the author uploaded via GitHub's web UI (`profiles/Creamelt/filament/IMG_6036.jpeg`,
   `9affa59`; not yet linked from any doc); 3DXTech 3DXSTAT EMI-PETG HF0.4 added
   (2026-12-05); 3DXLABS EMI-ABS replaced by 3DXLABS EMI-ABS HF0.4 and `make publish`
-  disabled (2026-12-05, both in `cea18de`, whose message mentions only the latter: the
-  intended separate EMI-ABS commit was blocked by the hook and its changes rode along).
+  disabled (2026-12-05, both in `bb42358`; that commit was reworded and `main`
+  force-pushed at the author's request, replacing `cea18de`/`c92855a`).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
@@ -44,7 +44,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   values come from the author's slicer profile plus author choices (EMI-ABS: base ABS,
   max chamber 75 °C, filtration on, confirmed 2026-10-17; bed 115 °C and min chamber 46 °C
   from the HF0.4 slicer profile, confirmed 2026-12-05; not checked against the printer's
-  screens; PET: transcribed from photos of the
+  screens yet: the author will supply printer-side EMI-ABS info, so transcribe it as given
+  and note any difference from the slicer profile; PET: transcribed from photos of the
   author's printer screens, 2026-10-17 — those differ from the slicer profile on nozzle
   290 vs 320 °C and nominal chamber 45 vs 55 °C, and the screens show no Base Preset or
   Heatbreak field); don't invent them.
@@ -160,6 +161,9 @@ Whoever edits, technical values come from the author only. Claude runs `status`/
   PETG-CF 0.4 and 3DXSTAT PETG-CF 0.4 were removed from `profiles/` after shipping in
   v1.2.0. Re-add with `sync.py add` once recalibrated (bases `CARBONX_PETG-CF_0.4`,
   `3DXSTAT_PETG-CF_0.4`).
+- **EMI-ABS printer-side info (author will supply, said 2026-12-05):** update the EMI-ABS
+  worked example in `docs/CoreOne_custom_filament.md` (and the HF0.4 readme if needed)
+  exactly as given.
 - **Phaetus aeForce PET-GF annealing info (author has it):** add it to
   `profiles/Phaetus/filament/README__AEFORCE_PET-GF_HT0.6__PrusaCOREOne_Prusaslicer.md`
   (an "Annealing" section) exactly as the author supplies it. Not received yet.
