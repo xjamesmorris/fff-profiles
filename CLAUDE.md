@@ -17,13 +17,16 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - Previous: **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6
   profile (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0**
   (2026-07-23) — first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.2.0 (through `c5afe1b`): `install` removed from
+- Unreleased on `main` since v1.2.0 (through `cea18de`): `install` removed from
   `sync.py` (nothing writes into PrusaSlicer); both PETG-CF profiles withdrawn for
   recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30), plus a Benchy
   photo the author uploaded via GitHub's web UI (`profiles/Creamelt/filament/IMG_6036.jpeg`,
   `9affa59`; not yet linked from any doc); 3DXTech 3DXSTAT EMI-PETG HF0.4 added
-  (2026-12-05). Validator is clean (0 errors, 0 warnings). The author sometimes commits on
-  GitHub directly, so `git fetch` before pushing.
+  (2026-12-05); 3DXLABS EMI-ABS replaced by 3DXLABS EMI-ABS HF0.4 and `make publish`
+  disabled (2026-12-05, both in `cea18de`, whose message mentions only the latter: the
+  intended separate EMI-ABS commit was blocked by the hook and its changes rode along).
+  Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
+  directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
   matching GitHub release (`gh release create`) whose notes follow the v1.0.0 layout.
 
@@ -39,7 +42,9 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   doesn't trigger a wrong-filament warning, with a worked example per such profile. Each
   of those profiles also has a `README__<profile>.md` beside its `.ini`. Printer-side
   values come from the author's slicer profile plus author choices (EMI-ABS: base ABS,
-  max chamber 75 °C, filtration on, confirmed 2026-10-17; PET: transcribed from photos of the
+  max chamber 75 °C, filtration on, confirmed 2026-10-17; bed 115 °C and min chamber 46 °C
+  from the HF0.4 slicer profile, confirmed 2026-12-05; not checked against the printer's
+  screens; PET: transcribed from photos of the
   author's printer screens, 2026-10-17 — those differ from the slicer profile on nozzle
   290 vs 320 °C and nominal chamber 45 vs 55 °C, and the screens show no Base Preset or
   Heatbreak field); don't invent them.
@@ -175,7 +180,12 @@ Whoever edits, technical values come from the author only. Claude runs `status`/
   reconciliation layer will be the bulk of the work (see the gotchas above).
 - Publish more filaments. Published so far (generated unless noted), vendor set in the
   author's live presets (2026-10-17) so regeneration keeps it:
-  3DXTech: 3DXLABS EMI-ABS, ezPC-CF 0.6, HIPS HF0.4, PEKK-A+CF
+  3DXTech: 3DXLABS EMI-ABS HF0.4 (from live preset `3DXTech 3DXLABS EMI-ABS @COREONE
+  HF0.4 OBX500`, 2026-12-05; a baseline RF-characterization print profile; replaced the
+  old standard structural `3DXLABS_EMI-ABS` profile, which is still a live preset; the
+  author set compatible printers/prints to All, condition = Core One/OAK/L with 0.4 nozzle;
+  the older-named `… @COREONE 0.4 OBX500 HF` preset is still in PrusaSlicer), ezPC-CF 0.6,
+  HIPS HF0.4, PEKK-A+CF
   HT0.6 (hand-supplied, experimental/uncalibrated), 3DXSTAT EMI-PETG HF0.4 (added
   2026-12-05 via `sync.py add` from live preset
   `3DXTech 3DXSTAT EMI-PETG @COREONE 0.4 OBX500 HF`, after the author fixed its pressure
@@ -187,13 +197,12 @@ Whoever edits, technical values come from the author only. Claude runs `status`/
   printer-side filament); PushPlastic:
   PC-PBT-CF 0.6; Creamelt: COC HF0.4 (added 2026-11-30 via `sync.py add`; its notes call
   it an initial calibration, PA known for 0.4 HF only, flow ratio undetermined; printer-side
-  type PETG). Its `filament_vendor` was changed to `Creamelt` in the repo only, at the
-  author's direction. The live PrusaSlicer preset still says `Prusa Polymers`, so `status`
-  shows that key and `pull` would revert it until the author updates PrusaSlicer.
+  type PETG). Its `filament_vendor` was changed to `Creamelt` at the author's direction;
+  the live preset matched by 2026-12-05 (`status`: all 10 published presets same).
   Selection rule used: user presets with notes and shrinkage values that
   differ from the Prusa parent (shrinkage = author finished dimensional calibration).
   Remaining candidates from that shortlist include the 3D-Fuel PCTG family. The two other
-  EMI-ABS variants were intentionally held back per the author, and so was the paired print
+  EMI-ABS variants (`3DXTech EMI-ABS … @COREONE`) were intentionally held back per the author, and so was the paired print
   profile `0.30mm High Temperature @COREONE HT0.6 - PEKK-A` (filament only for now).
 - Consider paired custom **process** profiles per filament (manifest already supports it).
 - Add CI (GitHub Actions) to run `make check` (and optionally `make validate-net`) on push.
