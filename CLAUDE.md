@@ -17,10 +17,13 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - Previous: **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6
   profile (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0**
   (2026-07-23) — first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.2.0 (through `d27bd39`): `install` removed from
+- Unreleased on `main` since v1.2.0 (through `c5afe1b`): `install` removed from
   `sync.py` (nothing writes into PrusaSlicer); both PETG-CF profiles withdrawn for
-  recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30). Validator is
-  clean (0 errors, 0 warnings).
+  recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30), plus a Benchy
+  photo the author uploaded via GitHub's web UI (`profiles/Creamelt/filament/IMG_6036.jpeg`,
+  `9affa59`; not yet linked from any doc); 3DXTech 3DXSTAT EMI-PETG HF0.4 added
+  (2026-12-05). Validator is clean (0 errors, 0 warnings). The author sometimes commits on
+  GitHub directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
   matching GitHub release (`gh release create`) whose notes follow the v1.0.0 layout.
 
@@ -171,8 +174,15 @@ Whoever edits, technical values come from the author only. Claude runs `status`/
 - Publish more filaments. Published so far (generated unless noted), vendor set in the
   author's live presets (2026-10-17) so regeneration keeps it:
   3DXTech: 3DXLABS EMI-ABS, ezPC-CF 0.6, HIPS HF0.4, PEKK-A+CF
-  HT0.6 (hand-supplied, experimental/uncalibrated); Zyltech: ASA-GF HF0.4, ASA-CF HF0.6;
-  Phaetus: aeForce PET-GF HT0.6 (needs the `PET` printer-side filament); PushPlastic:
+  HT0.6 (hand-supplied, experimental/uncalibrated), 3DXSTAT EMI-PETG HF0.4 (added
+  2026-12-05 via `sync.py add` from live preset
+  `3DXTech 3DXSTAT EMI-PETG @COREONE 0.4 OBX500 HF`, after the author fixed its pressure
+  advance, which hadn't carried over correctly from OrcaSlicer; printer-side type PETG.
+  The preset used to be misnamed `3DXTech 3DXSTAT PETG-CF RF100 0.4 OBX500 HF`, and that old
+  preset, the newer `… EMI-PETG RF100 …` copy without the PA fix, and the two withdrawn
+  PETG-CF presets, whose start G-code mentions EMI-PETG, are all still in PrusaSlicer);
+  Zyltech: ASA-GF HF0.4, ASA-CF HF0.6; Phaetus: aeForce PET-GF HT0.6 (needs the `PET`
+  printer-side filament); PushPlastic:
   PC-PBT-CF 0.6; Creamelt: COC HF0.4 (added 2026-11-30 via `sync.py add`; its notes call
   it an initial calibration, PA known for 0.4 HF only, flow ratio undetermined; printer-side
   type PETG). Its `filament_vendor` was changed to `Creamelt` in the repo only, at the
