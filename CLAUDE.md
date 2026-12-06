@@ -10,30 +10,22 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 
 - GitHub remote: https://github.com/xjamesmorris/fff-profiles
 - Default branch: `main`
-- Latest release: **v1.2.0** (2026-10-18, tag on `4778e89`) — 8 new filament profiles
-  (see TODO "Publish more filaments"), EMI-ABS/PET printer-side docs + readmes, EMI-ABS
-  vendor 3DXTech, pre-commit validation suite, and the repo as source of truth
-  (with a PrusaSlicer sync tool, since removed).
-- Previous: **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6
-  profile (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0**
-  (2026-07-23) — first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.2.0 (through `302af1e`): `install` removed from
-  `sync.py` (nothing writes into PrusaSlicer); both PETG-CF profiles withdrawn for
-  recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30), plus a Benchy
-  photo the author uploaded via GitHub's web UI (`profiles/Creamelt/filament/IMG_6036.jpeg`,
-  `9affa59`; not yet linked from any doc); 3DXTech 3DXSTAT EMI-PETG HF0.4 added
-  (2026-12-05); 3DXLABS EMI-ABS replaced by 3DXLABS EMI-ABS HF0.4 and `make publish`
-  disabled (2026-12-05, both in `bb42358`; that commit was reworded and `main`
-  force-pushed at the author's request, replacing `cea18de`/`c92855a`); EMI-PETG preset
-  renamed to `@COREONE HF0.4 OBX500` in the repo (`7f06b8f`); 3DXTech preset names
-  normalized (2026-12-06, `0fb2c5b`): HIPS → 3DXMAX (file `3DXMAX_HIPS_HF0.4__…ini`, preset
-  `3DXTech 3DXMAX HIPS @COREONE HF0.4`) and "CarbonX" added to the ezPC-CF and
-  PEKK-A+CF presets (the author's live PrusaSlicer presets keep the old names until they
-  rename them); the PrusaSlicer sync tool removed (2026-12-06, `abde358`, see
-  "How publishing works"); `extract.py` refuses to overwrite existing files (2026-12-06,
-  `df3c4db`); Zyltech ASA-GF preset renamed to `@COREONE HF0.4 OBX500` (`a8bca0a`); a
-  generated profile table added at the top of the README, kept current by `make table`
-  and the validator (`302af1e`).
+- Latest release: **v1.3.0** (2026-12-06, tag on `12a64bf`) — new profiles Creamelt COC
+  HF0.4, 3DXTech 3DXSTAT EMI-PETG HF0.4 and 3DXLABS EMI-ABS HF0.4 (replacing the old
+  `3DXLABS_EMI-ABS`); both PETG-CF profiles withdrawn for recalibration; consistent preset
+  names (HIPS → 3DXMAX incl. filename, "CarbonX" added to ezPC-CF and PEKK-A+CF, Zyltech
+  ASA-GF → `@COREONE HF0.4 OBX500`; the author's live PrusaSlicer presets keep the old
+  names until they rename them); generated README profile table (`make table`); sync
+  tool removed, `extract.py` refuses to overwrite, `make publish` disabled.
+- Previous: **v1.2.0** (2026-10-18, tag on `4778e89`) — 8 new filament profiles,
+  EMI-ABS/PET printer-side docs + readmes, EMI-ABS vendor 3DXTech, pre-commit validation
+  suite, and the repo as source of truth (with a PrusaSlicer sync tool, since removed).
+  **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6 profile
+  (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0** (2026-07-23) —
+  first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
+- Unreleased on `main` since v1.3.0: nothing yet. Still open from before: the Creamelt
+  Benchy photo the author uploaded via GitHub's web UI
+  (`profiles/Creamelt/filament/IMG_6036.jpeg`, `9affa59`) isn't linked from any doc.
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
