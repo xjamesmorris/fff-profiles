@@ -7,7 +7,7 @@ description: Publish, update or sync filament (or process) profiles between the 
 
 The repo's `profiles/<Vendor>/{filament,process}/*.ini` files are the **source of truth**.
 Each is a small, importable PrusaSlicer config bundle; filenames encode printer+slicer and
-contain no spaces, e.g. `profiles/3DXTech/filament/3DXLABS_EMI-ABS__PrusaCOREOne_Prusaslicer.ini`.
+contain no spaces, e.g. `profiles/3DXTech/filament/3DXLABS_EMI-ABS_HF0.4__PrusaCOREOne_Prusaslicer.ini`.
 `scripts/sync.py` compares the repo with PrusaSlicer's user preset directory and copies
 from PrusaSlicer into the repo. It never writes to PrusaSlicer: the author loads repo
 profiles there by hand (File → Import → Import Config Bundle), so working presets are
@@ -55,6 +55,7 @@ python3 scripts/sync.py add "Exact Preset Name" --vendor Vendor --base FILE_BASE
 
 ## Legacy route
 
-`make list` / `make publish` (`scripts/extract.py` + local `manifest.json` + a master
-bundle exported to `../PrusaSlicer_config_bundle.ini`) still works, but it regenerates
-files from PrusaSlicer and overwrites repo edits. Use it only if the author asks.
+`make publish` (`scripts/extract.py` + local `manifest.json` + a master bundle exported to
+`../PrusaSlicer_config_bundle.ini`) is disabled (author, 2026-12-05): it regenerated files
+from PrusaSlicer and overwrote repo edits. Don't re-enable it or run `extract.py
+--manifest` in its place; use `sync.py`.

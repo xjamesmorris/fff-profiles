@@ -33,7 +33,7 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - `profiles/<Vendor>/{filament,process}/` — published `.ini` bundles (the distributables
   and the source of truth). Filename convention:
   `<Base>__<Printer>_<Slicer>.ini` (no spaces; printer+slicer encoded in the name),
-  e.g. `profiles/3DXTech/filament/3DXLABS_EMI-ABS__PrusaCOREOne_Prusaslicer.ini`.
+  e.g. `profiles/3DXTech/filament/3DXLABS_EMI-ABS_HF0.4__PrusaCOREOne_Prusaslicer.ini`.
 - `docs/` — user-facing setup guides. `CoreOne_custom_filament.md`: creating a custom
   filament on the printer so a non-built-in `filament_type` (e.g. `PEKK-A`, `EMI-ABS`, `PET`)
   doesn't trigger a wrong-filament warning, with a worked example per such profile. Each
@@ -64,7 +64,7 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   (and, for sync, a fake PrusaSlicer config dir) in temp dirs.
 - `manifest.example.json` — legacy template for `extract.py`.
 - `Makefile` — `test`, `test-net`, `validate`, `validate-net`, `check` (validate + test),
-  `hooks`, `status`, `pull`, and legacy `list`, `publish` targets.
+  `hooks`, `status`, `pull`, legacy `list`, and a disabled `publish` (prints a message, exits 1).
 - `LICENSE` (CC BY-SA 4.0), `LICENSE-CODE` (GPLv3).
 
 ## How publishing works
@@ -100,11 +100,13 @@ PrusaSlicer by hand (File → Import → Import Config Bundle).
 6. PrusaSlicer 2.9.6 writes `filament_flush_speed/volume` on every save; older-saved live
    presets lack them, so `status` can show those two keys. That's expected, not a tuning
    change.
-7. **Legacy route** (still works, but regenerates from PrusaSlicer and would clobber repo
-   edits): master bundle exported to `../PrusaSlicer_config_bundle.ini` (local-only, never
+7. **Legacy route — `make publish` disabled (author, 2026-12-05):** it regenerated profiles
+   from a master bundle exported to `../PrusaSlicer_config_bundle.ini` (local-only, never
    committed; `.gitignore` blocks `*config_bundle*.ini` and `manifest.json`) +
-   `manifest.json` + `make publish` (`extract.py`). The local `manifest.json` still lists
-   the generated profiles from 2026-10-18 (PETG-CF entries removed 2026-10-19).
+   `manifest.json` via `extract.py`, clobbering repo edits. The target now prints a message
+   and exits 1; don't re-enable it. `make list` and `extract.py` itself still work. The
+   local `manifest.json` is stale (still lists the old `3DXLABS_EMI-ABS` file, removed
+   2026-12-05).
 
 Whoever edits, technical values come from the author only. Claude runs `status`/`pull`/
 `add` when asked, and never changes values itself.
@@ -113,7 +115,7 @@ Whoever edits, technical values come from the author only. Claude runs `status`/
 
 - **Distribution: per-profile config bundles** under `profiles/<Vendor>/{filament,process}/`,
   imported via `File → Import → Import Config Bundle…`. Not one big bundle. Filenames encode
-  printer+slicer and contain no spaces (e.g. `3DXLABS_EMI-ABS__PrusaCOREOne_Prusaslicer.ini`).
+  printer+slicer and contain no spaces (e.g. `3DXLABS_EMI-ABS_HF0.4__PrusaCOREOne_Prusaslicer.ini`).
 - **Repo is the source of truth for published profiles** (2026-10-18); sync with
   PrusaSlicer via `scripts/sync.py`. The author's full PrusaSlicer setup (experiments,
   `- Copy` presets, master bundle) stays local/private.

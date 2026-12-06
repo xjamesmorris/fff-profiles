@@ -10,7 +10,7 @@ profiles/<Vendor>/process/<Base>__<Printer>_<Slicer>.ini
 - **`<Vendor>`** — the filament manufacturer (e.g. `3DXTech`).
 - **`filament/` vs `process/`** — filament (material) profiles vs print (process) profiles.
 - **filename** — `<Base>__<Printer>_<Slicer>.ini`, no spaces; the target printer and slicer
-  are encoded in the name (e.g. `3DXLABS_EMI-ABS__PrusaCOREOne_Prusaslicer.ini`).
+  are encoded in the name (e.g. `3DXLABS_EMI-ABS_HF0.4__PrusaCOREOne_Prusaslicer.ini`).
 
 Each file is a small PrusaSlicer **config bundle** produced from the maintainer's master
 bundle by `scripts/extract.py`. It contains the preset plus any of its ancestors that

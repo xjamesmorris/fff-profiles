@@ -139,9 +139,9 @@ writes to PrusaSlicer, so your working presets there are never changed.
 
 PrusaSlicer's configuration directory is found automatically on macOS, Linux and Windows;
 set `PRUSASLICER_CONFIG_DIR` or pass `--config-dir` to override it. The older
-master-bundle route (`make list` / `make publish` with `manifest.json`, via
-`scripts/extract.py`) still works, but it regenerates files from PrusaSlicer and would
-overwrite edits made in the repo.
+master-bundle route (`make publish` with `manifest.json`, via `scripts/extract.py`) is
+disabled, because it regenerates files from PrusaSlicer and would overwrite edits made in
+the repo.
 
 ### Validation
 

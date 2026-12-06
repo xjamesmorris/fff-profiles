@@ -1,8 +1,10 @@
-# 3DXTech 3DXLABS EMI-ABS — Core One
+# 3DXTech 3DXLABS EMI-ABS HF0.4 — Core One
 
-Profile: [`3DXLABS_EMI-ABS__PrusaCOREOne_Prusaslicer.ini`](3DXLABS_EMI-ABS__PrusaCOREOne_Prusaslicer.ini)
-(appears in PrusaSlicer as **3DXTech 3DXLABS EMI-ABS**).
-The standard structural profile; not tuned for EMI characterization.
+Profile: [`3DXLABS_EMI-ABS_HF0.4__PrusaCOREOne_Prusaslicer.ini`](3DXLABS_EMI-ABS_HF0.4__PrusaCOREOne_Prusaslicer.ini)
+(appears in PrusaSlicer as **3DXTech 3DXLABS EMI-ABS @COREONE HF0.4 OBX500**).
+A print profile for baseline RF characterization. Per the author's notes, this filament needs
+a higher chamber temperature than the Core One can provide when printing large models with
+100% solid infill.
 
 ## Printer setup required
 
@@ -15,7 +17,7 @@ The settings to enter (name, base preset, temperatures, abrasive flag, etc.) are
 
 ## Requirements
 
-- Core One (or Core One L) with a standard-flow nozzle; not for 0.6 mm or 0.8 mm nozzles
+- Core One (or Core One L) with a 0.4 mm nozzle (calibrated with an ObXiDian 500 HF)
 - Hardened (abrasion-resistant) nozzle
 
 The filament is brittle: preheat the nozzle before loading, don't over-tighten the idler
