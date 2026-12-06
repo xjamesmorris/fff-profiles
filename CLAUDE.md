@@ -17,7 +17,7 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 - Previous: **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6
   profile (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0**
   (2026-07-23) — first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.2.0 (through `abde358`): `install` removed from
+- Unreleased on `main` since v1.2.0 (through `df3c4db`): `install` removed from
   `sync.py` (nothing writes into PrusaSlicer); both PETG-CF profiles withdrawn for
   recalibration (2026-10-19); Creamelt COC HF0.4 profile added (2026-11-30), plus a Benchy
   photo the author uploaded via GitHub's web UI (`profiles/Creamelt/filament/IMG_6036.jpeg`,
@@ -30,7 +30,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   `3DXTech 3DXMAX HIPS @COREONE HF0.4`) and "CarbonX" added to the ezPC-CF and
   PEKK-A+CF presets (the author's live PrusaSlicer presets keep the old names until they
   rename them); the PrusaSlicer sync tool removed (2026-12-06, `abde358`, see
-  "How publishing works").
+  "How publishing works"); `extract.py` refuses to overwrite existing files (2026-12-06,
+  `df3c4db`).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
