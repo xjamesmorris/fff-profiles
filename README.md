@@ -142,6 +142,9 @@ make test-net      # also validate against a pristine bundle pulled from Prusa's
 
 See `scripts/extract.py --help` and `scripts/validate.py --help` for direct usage.
 
+GitHub Actions also runs `make check` on every push and pull request
+(`.github/workflows/check.yml`).
+
 ### Editing profiles
 
 The repository is the source of truth for its profiles. Edit a profile here, then load it

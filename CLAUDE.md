@@ -75,6 +75,11 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   published bundle (PrusaSlicer-settings-prusa-fff, resolved via `index.idx`). The Core
   One built-in filament list (`BUILTIN_FILAMENT_TYPES`) comes from Prusa-Firmware-Buddy
   `src/common/filament_presets.cpp`; update it if the firmware adds materials.
+- `.github/workflows/check.yml` — GitHub Actions CI (added 2026-12-08 at the author's
+  request): `make check` on ubuntu-latest with Python 3.12 (the author's local version),
+  on every push (any branch), pull request and manual dispatch; read-only token. Uses
+  `actions/checkout@v7` and `actions/setup-python@v7` (latest majors on 2026-12-08). It
+  doesn't run `make validate-net`/`test-net` (network).
 - `.githooks/pre-commit` — exports the index to a temp dir and runs `validate.py` + the
   offline tests on exactly what's staged. Enabled per clone with `make hooks`
   (`core.hooksPath`); errors block, warnings don't.
@@ -227,4 +232,5 @@ asked and never changes values itself.
   EMI-ABS variants (`3DXTech EMI-ABS … @COREONE`) were intentionally held back per the author, and so was the paired print
   profile `0.30mm High Temperature @COREONE HT0.6 - PEKK-A` (filament only for now).
 - Consider paired custom **process** profiles per filament (manifest already supports it).
-- Add CI (GitHub Actions) to run `make check` (and optionally `make validate-net`) on push.
+- **CI follow-up (optional, not requested):** a scheduled or manual job for `make
+  validate-net` (catches Prusa renaming/removing a parent system preset).
