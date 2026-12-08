@@ -21,7 +21,7 @@ What's published, at a glance (all for the Prusa CORE One+ in PrusaSlicer; see
 | 3DXTech | 3DXTech 3DXSTAT EMI-PETG @COREONE HF0.4 OBX500 | 0.4 HF | PETG | [.ini](profiles/3DXTech/filament/3DXSTAT_EMI-PETG_HF0.4__PrusaCOREOne_Prusaslicer.ini) |
 | 3DXTech | 3DXTech CarbonX ezPC-CF @COREONE 0.6 | 0.6 | PC | [.ini](profiles/3DXTech/filament/CARBONX_EZPC-CF_0.6__PrusaCOREOne_Prusaslicer.ini) |
 | 3DXTech | 3DXTech CarbonX PEKK-A+CF @COREONE HT0.6 experimental | 0.6 HT | PEKK-A † | [.ini](profiles/3DXTech/filament/CARBONX_PEKK-A+CF_HT0.6__PrusaCOREOne_Prusaslicer.ini) · [readme](profiles/3DXTech/filament/README__CARBONX_PEKK-A+CF_HT0.6__PrusaCOREOne_Prusaslicer.md) |
-| Creamelt | Creamelt COC @COREONE HF0.4 | 0.4 HF | PETG | [.ini](profiles/Creamelt/filament/COC_HF0.4__PrusaCOREOne_Prusaslicer.ini) |
+| Creamelt | Creamelt COC @COREONE HF0.4 | 0.4 HF | PETG | [.ini](profiles/Creamelt/filament/COC_HF0.4__PrusaCOREOne_Prusaslicer.ini) · [readme](profiles/Creamelt/filament/README__COC_HF0.4__PrusaCOREOne_Prusaslicer.md) |
 | Phaetus | Phaetus aeForce PET-GF @COREONE HT0.6 | 0.6 HT | PET † | [.ini](profiles/Phaetus/filament/AEFORCE_PET-GF_HT0.6__PrusaCOREOne_Prusaslicer.ini) · [readme](profiles/Phaetus/filament/README__AEFORCE_PET-GF_HT0.6__PrusaCOREOne_Prusaslicer.md) |
 | Push Plastic | Push Plastic PC-PBT-CF @COREONE 0.6 | 0.6 | PC | [.ini](profiles/PushPlastic/filament/PC-PBT-CF_0.6__PrusaCOREOne_Prusaslicer.ini) |
 | Zyltech | Zyltech ASA-CF @COREONE HF0.6 OBX500 | 0.6 HF | ASA | [.ini](profiles/Zyltech/filament/ASA-CF_HF0.6__PrusaCOREOne_Prusaslicer.ini) |
