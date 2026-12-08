@@ -10,25 +10,26 @@ published as small, individually importable PrusaSlicer config bundles (one fila
 
 - GitHub remote: https://github.com/xjamesmorris/fff-profiles
 - Default branch: `main`
-- Latest release: **v1.3.0** (2026-12-06, tag on `12a64bf`) — new profiles Creamelt COC
+- Latest release: **v1.3.1** (2026-12-08, tag on `a0a15ed`) — docs only: a Creamelt COC
+  readme (`profiles/Creamelt/filament/README__COC_HF0.4__PrusaCOREOne_Prusaslicer.md`)
+  showing the Benchy photo the author uploaded via GitHub's web UI (`IMG_6036.jpeg`,
+  `9affa59`) with an HTML `<img width="360">` (the validator doesn't check HTML `src`), plus
+  the profile's own notes; the README table links it. The caption says "printed in Creamelt
+  COC", not "with this profile" (not confirmed by the author).
+- Previous: **v1.3.0** (2026-12-06, tag on `12a64bf`) — new profiles Creamelt COC
   HF0.4, 3DXTech 3DXSTAT EMI-PETG HF0.4 and 3DXLABS EMI-ABS HF0.4 (replacing the old
   `3DXLABS_EMI-ABS`); both PETG-CF profiles withdrawn for recalibration; consistent preset
   names (HIPS → 3DXMAX incl. filename, "CarbonX" added to ezPC-CF and PEKK-A+CF, Zyltech
   ASA-GF → `@COREONE HF0.4 OBX500`; the author's live PrusaSlicer presets keep the old
   names until they rename them); generated README profile table (`make table`); sync
   tool removed, `extract.py` refuses to overwrite, `make publish` disabled.
-- Previous: **v1.2.0** (2026-10-18, tag on `4778e89`) — 8 new filament profiles,
+- Earlier: **v1.2.0** (2026-10-18, tag on `4778e89`) — 8 new filament profiles,
   EMI-ABS/PET printer-side docs + readmes, EMI-ABS vendor 3DXTech, pre-commit validation
   suite, and the repo as source of truth (with a PrusaSlicer sync tool, since removed).
   **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6 profile
   (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0** (2026-07-23) —
   first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.3.0: a Creamelt COC readme
-  (`profiles/Creamelt/filament/README__COC_HF0.4__PrusaCOREOne_Prusaslicer.md`, 2026-12-08)
-  showing the Benchy photo the author uploaded via GitHub's web UI (`IMG_6036.jpeg`,
-  `9affa59`) with an HTML `<img width="360">` (the validator doesn't check HTML `src`), plus
-  the profile's own notes. Caption says "printed in Creamelt COC", not "with this profile"
-  (not confirmed by the author).
+- Unreleased on `main` since v1.3.1: nothing yet.
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
