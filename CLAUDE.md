@@ -29,7 +29,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6 profile
   (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0** (2026-07-23) —
   first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.3.1: nothing yet.
+- Unreleased on `main` since v1.3.1: GitHub Actions CI running `make check` (`ad17db0`, 2026-12-08;
+  first run passed).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
@@ -79,7 +80,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   request): `make check` on ubuntu-latest with Python 3.12 (the author's local version),
   on every push (any branch), pull request and manual dispatch; read-only token. Uses
   `actions/checkout@v7` and `actions/setup-python@v7` (latest majors on 2026-12-08). It
-  doesn't run `make validate-net`/`test-net` (network).
+  doesn't run `make validate-net`/`test-net` (network). Check runs with
+  `gh run list --workflow check.yml`; after a push, confirm it passed.
 - `.githooks/pre-commit` — exports the index to a temp dir and runs `validate.py` + the
   offline tests on exactly what's staged. Enabled per clone with `make hooks`
   (`core.hooksPath`); errors block, warnings don't.
