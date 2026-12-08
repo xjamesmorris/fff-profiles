@@ -23,9 +23,12 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   **v1.1.0** (2026-10-17, tag on `cc5e7cc`) — 3DXTech CarbonX PEKK-A+CF HT0.6 profile
   (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0** (2026-07-23) —
   first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
-- Unreleased on `main` since v1.3.0: nothing yet. Still open from before: the Creamelt
-  Benchy photo the author uploaded via GitHub's web UI
-  (`profiles/Creamelt/filament/IMG_6036.jpeg`, `9affa59`) isn't linked from any doc.
+- Unreleased on `main` since v1.3.0: a Creamelt COC readme
+  (`profiles/Creamelt/filament/README__COC_HF0.4__PrusaCOREOne_Prusaslicer.md`, 2026-12-08)
+  showing the Benchy photo the author uploaded via GitHub's web UI (`IMG_6036.jpeg`,
+  `9affa59`) with an HTML `<img width="360">` (the validator doesn't check HTML `src`), plus
+  the profile's own notes. Caption says "printed in Creamelt COC", not "with this profile"
+  (not confirmed by the author).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
