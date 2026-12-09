@@ -30,7 +30,7 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0** (2026-07-23) —
   first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
 - Unreleased on `main` since v1.3.1: GitHub Actions CI running `make check` (`ad17db0`, 2026-12-08;
-  first run passed).
+  first run passed); new profile COEX 3D HIPS HF0.4 (`dd42ee1`, 2026-12-08).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
@@ -221,6 +221,12 @@ asked and never changes values itself.
   The preset used to be misnamed `3DXTech 3DXSTAT PETG-CF RF100 0.4 OBX500 HF`, and that old
   preset, the newer `… EMI-PETG RF100 …` copy without the PA fix, and the two withdrawn
   PETG-CF presets, whose start G-code mentions EMI-PETG, are all still in PrusaSlicer);
+  COEX 3D (dir `COEX_3D`; author: underscores for spaces in paths): HIPS HF0.4 (added
+  2026-12-08 from live preset `COEX 3D HIPS @COREONE HF0.4`, PrusaSlicer 2.9.6; the exported
+  bundles on disk were stale, so it was extracted from a one-preset bundle built from the
+  live preset file. The author fixed its `filament_vendor` from `3DXTech` to `COEX 3D` before
+  publishing; its notes ("12 Sep 26. Shrinkage for std is for 15% infill…") repeat the
+  3DXTech HIPS preset's wording apart from a PA line, flagged to the author, left as is);
   Zyltech: ASA-GF HF0.4 (preset renamed 2026-12-06 from `Zyltech ASA-GF 0.4 OBX500 HF` to
   `Zyltech ASA-GF @COREONE HF0.4 OBX500`; the live preset keeps the old name), ASA-CF HF0.6; Phaetus: aeForce PET-GF HT0.6 (needs the `PET`
   printer-side filament); PushPlastic:
