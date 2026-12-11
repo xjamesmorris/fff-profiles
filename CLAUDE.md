@@ -30,7 +30,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   (+ per-profile readme) and `docs/CoreOne_custom_filament.md`. **v1.0.0** (2026-07-23) —
   first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
 - Unreleased on `main` since v1.3.1: GitHub Actions CI running `make check` (`ad17db0`, 2026-12-08;
-  first run passed); new profile COEX 3D HIPS HF0.4 (`dd42ee1`, 2026-12-08).
+  first run passed); new profile COEX 3D HIPS HF0.4 (`dd42ee1`, 2026-12-08);
+  new profile Polymaker Fiberon PETG-ESD HF0.4 (`8a3d733`, 2026-12-10).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
@@ -227,6 +228,16 @@ asked and never changes values itself.
   live preset file. The author fixed its `filament_vendor` from `3DXTech` to `COEX 3D` before
   publishing; its notes ("12 Sep 26. Shrinkage for std is for 15% infill…") repeat the
   3DXTech HIPS preset's wording apart from a PA line, flagged to the author, left as is);
+  Polymaker: Fiberon PETG-ESD HF0.4 (added 2026-12-10 from live preset `Polymaker Fiberon
+  PETG-ESD @COREONE HF0.4 OBX500`, PrusaSlicer 2.9.6, parent `Prusament PETG @COREONE HF0.4`,
+  printer-side type PETG; extracted from a one-preset bundle built from the live preset
+  file, since the exported bundle on disk was still stale. Claude chose the directory
+  `Polymaker` and base `FIBERON_PETG-ESD_HF0.4` (product line first); the author committed
+  without changing them. Flagged to the author, left as is: shrinkage compensation is 0% for
+  XY and Z, and the preset file was modified at 17:21 PST, after its 14:50 PST PrusaSlicer
+  save stamp, so something outside PrusaSlicer changed it. Two older presets, `Fiberon
+  PETG-ESD @COREONE` and `Fiberon PETG-ESD @COREONE - Temp Twr` (April 2026), are still in
+  PrusaSlicer);
   Zyltech: ASA-GF HF0.4 (preset renamed 2026-12-06 from `Zyltech ASA-GF 0.4 OBX500 HF` to
   `Zyltech ASA-GF @COREONE HF0.4 OBX500`; the live preset keeps the old name), ASA-CF HF0.6; Phaetus: aeForce PET-GF HT0.6 (needs the `PET`
   printer-side filament); PushPlastic:
