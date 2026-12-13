@@ -31,7 +31,8 @@ published as small, individually importable PrusaSlicer config bundles (one fila
   first release; extraction tooling + 3DXTech 3DXLABS EMI-ABS.
 - Unreleased on `main` since v1.3.1: GitHub Actions CI running `make check` (`ad17db0`, 2026-12-08;
   first run passed); new profile COEX 3D HIPS HF0.4 (`dd42ee1`, 2026-12-08);
-  new profile Polymaker Fiberon PETG-ESD HF0.4 (`8a3d733`, 2026-12-10).
+  new profile Polymaker Fiberon PETG-ESD HF0.4 (`8a3d733`, 2026-12-10), updated from the
+  live preset (`13dfd0e`, 2026-12-13).
   Validator is clean (0 errors, 0 warnings). The author sometimes commits on GitHub
   directly, so `git fetch` before pushing.
 - Tags use semver (`vMAJOR.MINOR.PATCH`), annotated (`vX.Y.Z — summary`), each with a
@@ -235,7 +236,14 @@ asked and never changes values itself.
   `Polymaker` and base `FIBERON_PETG-ESD_HF0.4` (product line first); the author committed
   without changing them. Flagged to the author, left as is: shrinkage compensation is 0% for
   XY and Z, and the preset file was modified at 17:21 PST, after its 14:50 PST PrusaSlicer
-  save stamp, so something outside PrusaSlicer changed it. Two older presets, `Fiberon
+  save stamp, so something outside PrusaSlicer changed it.
+  Updated 2026-12-13 (`13dfd0e`) from the live preset as saved by PrusaSlicer that day:
+  extrusion multiplier 1.03 → 1.02, nozzle 285 → 290 °C, 0.4 mm PA 0.025 → 0.031; notes
+  and 0% shrinkage unchanged. That save had `filament_vendor = Prusa Polymers` (the
+  Prusament PETG parent's value) instead of `Polymaker`; the author chose to keep
+  `Polymaker` in the repo (2026-12-13), so the repo and the live preset differ on that one
+  line until the author fixes the live preset. When re-extracting any profile, diff
+  `filament_vendor` against the repo copy and ask before taking a changed value. Two older presets, `Fiberon
   PETG-ESD @COREONE` and `Fiberon PETG-ESD @COREONE - Temp Twr` (April 2026), are still in
   PrusaSlicer);
   Zyltech: ASA-GF HF0.4 (preset renamed 2026-12-06 from `Zyltech ASA-GF 0.4 OBX500 HF` to
